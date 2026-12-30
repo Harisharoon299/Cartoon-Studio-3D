@@ -234,6 +234,20 @@ body[data-theme="light"] .btn.danger { color: var(--danger); }
   background: var(--panel3); color: var(--text); border: 1px solid var(--line); font-size: 12.5px; font-weight: 800;
 }
 .file-btn:active { transform: scale(.97); }
+.file-btn.primary { background: linear-gradient(135deg, var(--accent), #ff9f43); color: var(--accent-ink); border-color: transparent; box-shadow: 0 8px 20px rgba(255,159,67,.25); }
+.quick-steps {
+  padding: 12px 14px; margin-bottom: 12px; border-radius: 14px;
+  background: rgba(92,225,230,.10); border: 1px solid rgba(92,225,230,.30);
+}
+.quick-steps b { display: block; font-size: 14px; margin-bottom: 6px; }
+.quick-steps ol { margin: 0; padding-inline-start: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--text); }
+.upload-card {
+  padding: 12px 14px; margin-bottom: 12px; border-radius: 14px;
+  background: linear-gradient(160deg, rgba(255,200,61,.12), rgba(255,107,154,.08));
+  border: 1px solid rgba(255,200,61,.32); display: flex; flex-direction: column; gap: 8px;
+}
+.upload-card b { font-size: 14px; }
+.upload-card .hint { margin: 0; }
 .inline-range { flex-direction: row; align-items: center; gap: 8px; min-height: 38px; }
 .inline-range input { width: 110px; }
 

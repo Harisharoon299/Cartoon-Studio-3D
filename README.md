@@ -36,8 +36,10 @@ Download the APK on the phone and open it. Allow "Install unknown apps" if Andro
 - Outfits: T-shirt, hoodie, dress, suit; shirt, pants, shoes and skin colors.
 - Accessories: glasses, cap, headphones, crown, beard, mustache.
 - Add multiple characters per scene, duplicate or delete them.
+- Upload a character picture (PNG with a clear background works best, JPG also works) with the "Upload character photo / PNG" button. The picture becomes a movable, talking character on the stage; use "Image size" to fit it.
 - Import custom 3D character models (`.glb` / single-file `.gltf`). The imported model replaces the built-in body and plays its first animation clip if it has one.
 - Save characters to My Library and add them to any project.
+- A short "3 easy steps" guide is shown at the top of the Cast panel to make the first video simple to start.
 
 ### Voice and Audio Studio
 - Record voice directly with the phone microphone (Web Audio + MediaRecorder).
@@ -64,7 +66,7 @@ Download the APK on the phone and open it. Allow "Install unknown apps" if Andro
 - 13 procedural 3D backgrounds: Home, Bedroom, School, Classroom, Office, Village, City, Park, Jungle, Road, Beach, Restaurant and Night Market.
 - Import your own background image.
 - Import a 3D background model (single-file `.glb` / `.gltf`).
-- Lighting: Day, Sunset, Night, Studio.
+- Realistic lighting: ACES filmic tone mapping, sRGB color, soft shadows, gradient sky, distance fog, and four lighting setups (Day, Sunset, Night, Studio) with key, fill and rim lights.
 - Weather: Clear, Rain, Snow.
 
 ### Camera and Scene Editor

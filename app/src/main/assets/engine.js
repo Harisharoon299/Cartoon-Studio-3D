@@ -48,8 +48,8 @@ let playingAll = false;
 let exporting = false;
 
 let renderer = null, threeScene = null, cam3d = null, worldGroup = null, castGroup = null;
-let hemiLight = null, sunLight = null, fadeMat = null, fadeMesh = null;
-let weatherObj = null, bgTexture = null;
+let hemiLight = null, sunLight = null, fillLight = null, rimLight = null, fadeMat = null, fadeMesh = null;
+let weatherObj = null, bgTexture = null, skyTexture = null;
 let lastNow = 0, lastDt = 0.016;
 let engineReady = false;
 
@@ -116,6 +116,10 @@ function initThree() {
   renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.touchAction = 'none';
   renderer.domElement.setAttribute('aria-label', '3D cartoon stage');
@@ -130,8 +134,22 @@ function initThree() {
   hemiLight = new THREE.HemisphereLight(0xffffff, 0x555566, 0.95);
   threeScene.add(hemiLight);
   sunLight = new THREE.DirectionalLight(0xffffff, 0.65);
-  sunLight.position.set(4, 9, 7);
+  sunLight.position.set(7, 13, 9);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.set(1024, 1024);
+  sunLight.shadow.camera.left = -14; sunLight.shadow.camera.right = 14;
+  sunLight.shadow.camera.top = 12; sunLight.shadow.camera.bottom = -10;
+  sunLight.shadow.camera.near = 0.5; sunLight.shadow.camera.far = 48;
+  sunLight.shadow.bias = -0.0006;
+  sunLight.shadow.normalBias = 0.03;
   threeScene.add(sunLight);
+  threeScene.add(sunLight.target);
+  fillLight = new THREE.DirectionalLight(0xbcd4ff, 0.3);
+  fillLight.position.set(-6, 5, 6);
+  threeScene.add(fillLight);
+  rimLight = new THREE.DirectionalLight(0xfff0d8, 0.25);
+  rimLight.position.set(-2, 6, -8);
+  threeScene.add(rimLight);
 
   worldGroup = new THREE.Group();
   castGroup = new THREE.Group();
@@ -186,7 +204,9 @@ window.addEventListener('resize', () => { applyViewportSize(); });
 /* ------------------------------------------------------------------ */
 /* Character builder                                                   */
 /* ------------------------------------------------------------------ */
-function lam(col) { return new THREE.MeshLambertMaterial({ color: new THREE.Color(col) }); }
+function lam(col, rough, metal) {
+  return new THREE.MeshStandardMaterial({ color: new THREE.Color(col), roughness: rough != null ? rough : 0.8, metalness: metal != null ? metal : 0.02 });
+}
 function bas(col) { return new THREE.MeshBasicMaterial({ color: new THREE.Color(col) }); }
 function M3(parent, geo, matOrColor, x, y, z, basic) {
   const mat = (matOrColor && matOrColor.isMaterial) ? matOrColor : (basic ? bas(matOrColor) : lam(matOrColor));
@@ -430,8 +450,37 @@ function buildCharacter(c) {
   g.add(bubble);
   u.bubble = bubble; u.bubbleData = bdata; u.bubbleText = '';
 
+  /* realistic light and soft shadow on every body part */
+  g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = false; } });
+
   g.userData.charId = c.id;
   return g;
+}
+
+/* Put a user-uploaded character picture on the stage as a cut-out standee */
+function attachImage(blob, group, c) {
+  if (!blob || !THREE.TextureLoader) return;
+  const url = URL.createObjectURL(blob);
+  new THREE.TextureLoader().load(url, tex => {
+    URL.revokeObjectURL(url);
+    tex.encoding = THREE.sRGBEncoding;
+    tex.anisotropy = 4;
+    const img = tex.image || {};
+    const aspect = (img.width && img.height) ? img.width / img.height : 0.6;
+    const k = baseScale(c) * (c.imageScale || 1);
+    const h = 2.7 * k;
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: 0.02, depthWrite: false });
+    const sp = new THREE.Sprite(mat);
+    sp.userData.charImage = true;
+    sp.scale.set(h * aspect, h, 1);
+    sp.position.set(0, h / 2 + 0.01, 0);
+    sp.renderOrder = 5;
+    group.add(sp);
+    group.userData.imageSprite = sp;
+  }, undefined, () => {
+    URL.revokeObjectURL(url);
+    notify('Could not load this character image. Use a PNG or JPG file.');
+  });
 }
 
 /* Import a .glb/.gltf model into a group */
@@ -480,6 +529,9 @@ function rebuildCast() {
     if (c.customModel) {
       g.userData.b.visible = false;
       attachModel(c.customModel, g, 2.65 * baseScale(c), c.modelScale || 1, 0);
+    } else if (c.customImage) {
+      g.userData.b.visible = false;
+      attachImage(c.customImage, g, c);
     }
   });
 }
@@ -634,7 +686,36 @@ function umbrella(x, z, col) {
   top.position.set(x + 0.26, 2.35, z); top.rotation.z = -0.1; worldGroup.add(top);
 }
 
-function setSky(col) { if (!bgTexture) threeScene.background = new THREE.Color(col); }
+const SKY_GRADIENT = {
+  day: ['#2f7fd8', '#7cbcff', '#c9e6ff'],
+  sunset: ['#2c2466', '#c56a86', '#ffb27a'],
+  night: ['#03051a', '#0c1238', '#1c2557'],
+  studio: ['#161226', '#2e2748', '#5a5478']
+};
+function setSky(col, light) {
+  if (bgTexture) return;
+  const pal = SKY_GRADIENT[light] || SKY_GRADIENT.day;
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+  const ctx = cv.getContext('2d');
+  const gr = ctx.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, pal[0]); gr.addColorStop(0.58, pal[1]); gr.addColorStop(1, pal[2]);
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, 512, 512);
+  if (skyTexture) { try { skyTexture.dispose(); } catch (e) {} }
+  skyTexture = new THREE.CanvasTexture(cv);
+  skyTexture.encoding = THREE.sRGBEncoding;
+  threeScene.background = skyTexture;
+  threeScene.fog = new THREE.Fog(new THREE.Color(pal[2]), 34, 95);
+}
+function applyShadows() {
+  if (!worldGroup) return;
+  worldGroup.traverse(o => {
+    if (!o.isMesh) return;
+    const p = o.geometry && o.geometry.parameters ? o.geometry.parameters : {};
+    const huge = (p.width && p.width > 30) || (p.depth && p.depth > 30);
+    o.receiveShadow = true;
+    if (!huge) o.castShadow = true;
+  });
+}
 
 function buildProcedural(bg, light) {
   const night = light === 'night';
@@ -644,7 +725,7 @@ function buildProcedural(bg, light) {
   let sky = def.sky;
   if (night) sky = '#0c1030';
   else if (sunset) sky = (bg === 'home' || bg === 'bedroom' || bg === 'classroom' || bg === 'office' || bg === 'restaurant') ? def.sky : '#ffae78';
-  if (!bgTexture) threeScene.background = new THREE.Color(sky);
+  setSky(sky, light);
 
   const floor = (bg === 'park' || bg === 'school' || bg === 'village' || bg === 'road') ? '#63b357' : def.ground;
   addBox(worldGroup, 46, 0.2, 36, floor, 0, -0.1, 0);
@@ -903,18 +984,28 @@ function updateWeather(dt) {
 function applyLighting(mode) {
   if (!hemiLight || !sunLight) return;
   const cfg = {
-    day: { hs: 0xffffff, hg: 0x666677, hi: 0.95, sc: 0xfff4d6, si: 0.68, p: [4, 9, 7] },
-    sunset: { hs: 0xffd2a1, hg: 0x5a3a4a, hi: 0.6, sc: 0xff9a55, si: 0.72, p: [-6, 4.5, 4] },
-    night: { hs: 0x7f8cff, hg: 0x14142a, hi: 0.42, sc: 0xb8c7ff, si: 0.3, p: [-4, 8, -3] },
-    studio: { hs: 0xffffff, hg: 0x777788, hi: 0.92, sc: 0xffffff, si: 0.62, p: [3, 8, 6] }
+    day: { hs: 0xbfdcff, hg: 0x5c5142, hi: 0.4, sc: 0xffe8c4, si: 0.95, p: [7, 13, 9], fc: 0x9cbaff, fi: 0.18, fp: [-7, 6, 6], rc: 0xffe0b5, ri: 0.18, rp: [-3, 7, -9], exp: 0.82 },
+    sunset: { hs: 0xffb87a, hg: 0x3a2236, hi: 0.46, sc: 0xff7a2e, si: 1.25, p: [-8, 5.5, 5], fc: 0x7d6cff, fi: 0.25, fp: [7, 5, 6], rc: 0xffc898, ri: 0.3, rp: [2, 6, -9], exp: 1.0 },
+    night: { hs: 0x6e7dff, hg: 0x10102a, hi: 0.34, sc: 0x9fb4ff, si: 0.55, p: [-5, 10, -4], fc: 0x4254ff, fi: 0.18, fp: [6, 5, 7], rc: 0xffc070, ri: 0.32, rp: [3, 5, -8], exp: 1.1 },
+    studio: { hs: 0xffffff, hg: 0x74748c, hi: 0.52, sc: 0xfff8ee, si: 0.95, p: [4, 10, 8], fc: 0xcfdcff, fi: 0.3, fp: [-7, 6, 5], rc: 0xffffff, ri: 0.32, rp: [-2, 7, -9], exp: 0.96 }
   }[mode] || {};
-  hemiLight.color.set(cfg.hs || 0xffffff);
-  hemiLight.groundColor.set(cfg.hg || 0x666677);
-  hemiLight.intensity = cfg.hi != null ? cfg.hi : 0.95;
-  sunLight.color.set(cfg.sc || 0xffffff);
-  sunLight.intensity = cfg.si != null ? cfg.si : 0.68;
-  const p = cfg.p || [4, 9, 7];
+  hemiLight.color.set(cfg.hs || 0xdff0ff);
+  hemiLight.groundColor.set(cfg.hg || 0x8a7a62);
+  hemiLight.intensity = cfg.hi != null ? cfg.hi : 0.5;
+  sunLight.color.set(cfg.sc || 0xffeccc);
+  sunLight.intensity = cfg.si != null ? cfg.si : 1.05;
+  const p = cfg.p || [7, 13, 9];
   sunLight.position.set(p[0], p[1], p[2]);
+  if (fillLight) { fillLight.color.set(cfg.fc || 0xa9c6ff); fillLight.intensity = cfg.fi != null ? cfg.fi : 0.22; const fp = cfg.fp || [-7, 6, 6]; fillLight.position.set(fp[0], fp[1], fp[2]); }
+  if (rimLight) { rimLight.color.set(cfg.rc || 0xffe4bd); rimLight.intensity = cfg.ri != null ? cfg.ri : 0.2; const rp = cfg.rp || [-3, 7, -9]; rimLight.position.set(rp[0], rp[1], rp[2]); }
+  if (renderer) renderer.toneMappingExposure = cfg.exp || 0.95;
+  if (sunLight.shadow) {
+    const size = exporting ? 2048 : 1024;
+    if (sunLight.shadow.mapSize.x !== size) {
+      sunLight.shadow.mapSize.set(size, size);
+      if (sunLight.shadow.map) { try { sunLight.shadow.map.dispose(); } catch (e) {} sunLight.shadow.map = null; }
+    }
+  }
 }
 
 function rebuildWorld() {
@@ -929,6 +1020,8 @@ function rebuildWorld() {
   applyLighting(light);
 
   if (sc.bgImage) {
+    if (skyTexture) { try { skyTexture.dispose(); } catch (e) {} skyTexture = null; }
+    threeScene.fog = null;
     threeScene.background = new THREE.Color(light === 'night' ? '#0c1030' : '#8fd3ff');
     const url = URL.createObjectURL(sc.bgImage);
     new THREE.TextureLoader().load(url, tex => {
@@ -943,6 +1036,7 @@ function rebuildWorld() {
     buildProcedural(sc.bg, light);
   }
 
+  applyShadows();
   if (sc.bgModel) attachModel(sc.bgModel, worldGroup, 7.5, 1, -8.5);
   buildWeather(sc.weather || 'none');
 }
@@ -1602,6 +1696,7 @@ async function startExport(quality) {
 
   exportQuality = quality;
   exporting = true;
+  applyLighting(currentScene() ? (currentScene().lighting || 'day') : 'day');
   applyViewportSize();
   const total = projectDuration();
   setExportStatus('Recording video... 0%  (keep the app open)', 0);
@@ -1610,7 +1705,7 @@ async function startExport(quality) {
     const stream = renderer.domElement.captureStream(30);
     const at = dest && dest.stream ? dest.stream.getAudioTracks() : [];
     at.forEach(track => stream.addTrack(track));
-    const bitrate = quality >= 2160 ? 22000000 : quality >= 1080 ? 9000000 : 4500000;
+    const bitrate = quality >= 2160 ? 40000000 : quality >= 1080 ? 16000000 : 8000000;
     const made = createRecorderForStream(stream, bitrate);
     if (!made) throw new Error('no-recorder');
     mediaRecorder = made.rec;
@@ -1793,7 +1888,7 @@ function rayHitChar(e) {
   const hits = raycaster.intersectObjects(castGroup.children, true);
   for (const h of hits) {
     let o = h.object;
-    if (o.isSprite) continue;
+    if (o.isSprite && !o.userData.charImage) continue;
     while (o && o.parent !== castGroup) o = o.parent;
     if (o && o.parent === castGroup) return o;
   }

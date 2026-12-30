@@ -132,6 +132,33 @@
 
       <!-- CAST -->
       <section class="panel on" data-panel="cast">
+        <div class="quick-steps">
+          <b data-i18n="quickTitle">How to make a video — 3 easy steps</b>
+          <ol>
+            <li data-i18n="quick1">Add a character below: build one, upload a photo, or upload a .glb 3D model.</li>
+            <li data-i18n="quick2">Open Motion and Voice. Pick movements and add voice or music.</li>
+            <li data-i18n="quick3">Open Export and tap “Export video”. Your video is saved to Gallery.</li>
+          </ol>
+        </div>
+
+        <div class="upload-card">
+          <b data-i18n="uploadCharTitle">🖼 Upload your own character</b>
+          <p class="hint" data-i18n="uploadCharHint">Upload a character picture (PNG with a clear background works best, JPG also works). The picture becomes a character you can move, animate and talk.</p>
+          <div class="row wrap">
+            <label class="file-btn primary" data-i18n="uploadCharImg">🖼 Upload character photo / PNG
+              <input id="charImgFile" type="file" accept="image/*" hidden>
+            </label>
+            <label class="file-btn" data-i18n="uploadChar3d">📦 Upload 3D character (.glb)
+              <input id="charModelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+            </label>
+            <button id="removeImgBtn" class="btn small danger" data-i18n="removeImage">Remove image</button>
+            <button id="removeModelBtn" class="btn small danger" data-i18n="removeModel">Remove 3D model</button>
+            <label class="inline-range" data-i18n="imageScale">Image size <input id="imageScale" type="range" min="0.4" max="2.2" step="0.05"></label>
+            <label class="inline-range" data-i18n="modelScale">3D model size <input id="modelScale" type="range" min="0.4" max="2.2" step="0.05"></label>
+          </div>
+          <p id="uploadInfo" class="hint"></p>
+        </div>
+
         <div class="row wrap">
           <select id="who" class="grow"></select>
           <button id="addChar" class="btn primary small">＋ <span data-i18n="addChar">Add</span></button>
@@ -200,14 +227,6 @@
           <label><span data-i18n="pants">Pants</span><input id="colorPants" type="color"></label>
           <label><span data-i18n="shoes">Shoes</span><input id="colorShoes" type="color"></label>
           <label><span data-i18n="eyes">Eyes</span><input id="colorEye" type="color"></label>
-        </div>
-
-        <div class="row wrap">
-          <label class="file-btn" data-i18n="importChar">Import 3D character (.glb)
-            <input id="charModelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
-          </label>
-          <button id="removeModelBtn" class="btn small" data-i18n="removeModel">Remove imported model</button>
-          <label class="inline-range" data-i18n="modelScale">Model scale <input id="modelScale" type="range" min="0.4" max="2.2" step="0.05"></label>
         </div>
 
         <div class="divider"></div>
@@ -422,7 +441,7 @@
         </div>
         <div id="exportProgress" class="progress"><div id="exportBar"></div></div>
         <p id="exportMsg" class="hint"></p>
-        <p class="hint" data-i18n="exportHint">Export records the animation with voices, music and sound effects in real time, so keep the app open. MP4 is used when your Android WebView supports it; otherwise WebM is saved. On Android the video goes to Gallery → Movies / CartoonStudio. 4K needs a capable device.</p>
+        <p class="hint" data-i18n="exportHint">Export records the animation with realistic lighting, shadows, voices, music and sound effects in real time, so keep the app open. MP4 is used when your Android WebView supports it; otherwise WebM is saved. On Android the video goes to Gallery → Movies / CartoonStudio. 1080p gives the best quality for most phones. 4K needs a powerful device.</p>
         <div class="row wrap">
           <button id="myProjectsBtn2" class="btn small" data-i18n="myProjects">My Projects</button>
           <button id="homeBtn2" class="btn small" data-i18n="home">Home</button>

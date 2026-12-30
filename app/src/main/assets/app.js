@@ -59,9 +59,18 @@ const I18N = {
     timeline: 'Timeline', tabCast: 'Cast', tabMotion: 'Motion', tabVoice: 'Voice', tabScene: 'Scene', tabAI: 'AI', tabExport: 'Export',
     addChar: 'Add', duplicate: 'Duplicate', delete: 'Delete', aiCharLabel: 'Generate a character from text', generate: 'Generate',
     name: 'Name', type: 'Type', outfit: 'Outfit', hairstyle: 'Hairstyle', accessory: 'Accessory', headSize: 'Head size', eyeSize: 'Eye size', noseSize: 'Nose size', mouthSize: 'Mouth size',
-    skin: 'Skin', hair: 'Hair', shirt: 'Shirt', pants: 'Pants', shoes: 'Shoes', eyes: 'Eyes', importChar: 'Import 3D character (.glb)', removeModel: 'Remove imported model', modelScale: 'Model scale',
+    skin: 'Skin', hair: 'Hair', shirt: 'Shirt', pants: 'Pants', shoes: 'Shoes', eyes: 'Eyes',     importChar: 'Import 3D character (.glb)', removeModel: 'Remove 3D model', modelScale: '3D model size',
     addFromLib: 'Add from library', saveToLib: 'Save to library',
-    castHint: 'Tip: drag your character in the 3D view to move it at the current time. Imported .glb models replace the built-in body; single-file .glb works best.',
+    castHint: 'Tip: drag your character in the 3D view to move it at the current time. An uploaded picture or .glb model replaces the built-in body.',
+    quickTitle: 'How to make a video — 3 easy steps',
+    quick1: 'Add a character below: build one, upload a photo, or upload a .glb 3D model.',
+    quick2: 'Open Motion and Voice. Pick movements and add voice or music.',
+    quick3: 'Open Export and tap “Export video”. Your video is saved to Gallery.',
+    uploadCharTitle: '🖼 Upload your own character',
+    uploadCharHint: 'Upload a character picture (PNG with a clear background works best, JPG also works). The picture becomes a character you can move, animate and talk.',
+    uploadCharImg: '🖼 Upload character photo / PNG',
+    uploadChar3d: '📦 Upload 3D character (.glb)',
+    imageScale: 'Image size', modelScale: '3D model size', removeImage: 'Remove image', removeModel: 'Remove 3D model',
     animTitle: 'Click an animation to key it at the current time', rotation: 'Rotation °', keyHere: '＋ Key at current time', applyKey: 'Apply values', deleteKey: 'Delete key', suggest: '✨ Suggest movement', clearKeys: 'Clear keys',
     motionHint: 'Keyframes store position, rotation and animation. Walk and Run automatically face the movement direction. Use the timeline to scrub and edit.',
     voiceFor: 'Voice for', record: '🎙 Record voice', stopRecord: '⏹ Stop recording', uploadVoice: 'Upload voice (MP3 / WAV / M4A)', voiceStart: 'Voice start (s)', voiceVol: 'Voice volume', testVoice: '▶ Test voice + lip sync', removeVoice: 'Remove voice',
@@ -75,7 +84,7 @@ const I18N = {
     aiInfoTitle: 'How the AI tools work',
     aiInfoText: 'All AI features in this app run on your phone for free: script parsing, character and background generation from keywords, movement suggestions, and audio-driven lip sync in any language. No paid API is required. Optional cloud AI (for example photoreal image generation, realistic text-to-speech voices or generative text-to-video) would need a paid third-party API. Those cloud services are not connected in this offline build.',
     projectName: 'Project name', format: 'Video format', quality: 'Quality', saveProject: '💾 Save project', saveAs: 'Save as new', newProjectShort: 'New project', exportVideo: '🎬 Export video', share: 'Share last video', home: 'Home',
-    exportHint: 'Export records the animation with voices, music and sound effects in real time, so keep the app open. MP4 is used when your Android WebView supports it; otherwise WebM is saved. On Android the video goes to Gallery → Movies / CartoonStudio. 4K needs a capable device.',
+    exportHint: 'Export records the animation with realistic lighting, shadows, voices, music and sound effects in real time, so keep the app open. MP4 is used when your Android WebView supports it; otherwise WebM is saved. On Android the video goes to Gallery → Movies / CartoonStudio. 1080p gives the best quality for most phones. 4K needs a powerful device.',
     open: 'Open', use: 'Use', useTemplate: 'Use template', saved: 'Saved', preset: 'Preset', emptyProjects: 'No projects yet. Tap “Create New Project” to start.',
     type_man: 'Man', type_woman: 'Woman', type_boy: 'Boy', type_girl: 'Girl', type_alien: 'Fantasy / Alien', scenes: 'scene(s)', keyCount: 'keys',
     aiReady: 'AI tools ready. All on-device and free.', newProjectCreated: 'New project created.', projectSaved: 'Project saved.', voiceAdded: 'Voice added. Lip sync is ready.'
@@ -91,9 +100,18 @@ const I18N = {
     timeline: 'ٹائم لائن', tabCast: 'کردار', tabMotion: 'حرکت', tabVoice: 'آواز', tabScene: 'منظر', tabAI: 'AI', tabExport: 'ایکسپورٹ',
     addChar: 'شامل کریں', duplicate: 'نقل', delete: 'حذف کریں', aiCharLabel: 'متن سے کردار بنائیں', generate: 'بنائیں',
     name: 'نام', type: 'قسم', outfit: 'لباس', hairstyle: 'بالوں کا انداز', accessory: 'سامان', headSize: 'سر کا سائز', eyeSize: 'آنکھ کا سائز', noseSize: 'ناک کا سائز', mouthSize: 'منہ کا سائز',
-    skin: 'جلد', hair: 'بال', shirt: 'قمیض', pants: 'پتلون', shoes: 'جوتے', eyes: 'آنکھیں', importChar: '3D کردار درآمد کریں (.glb)', removeModel: 'درآمد شدہ ماڈل ہٹائیں', modelScale: 'ماڈل سائز',
+    skin: 'جلد', hair: 'بال', shirt: 'قمیض', pants: 'پتلون', shoes: 'جوتے', eyes: 'آنکھیں',     importChar: '3D کردار درآمد کریں (.glb)', removeModel: '3D ماڈل ہٹائیں', modelScale: '3D ماڈل کا سائز',
     addFromLib: 'لائبریری سے شامل کریں', saveToLib: 'لائبریری میں محفوظ کریں',
-    castHint: 'ٹپ: کردار کو 3D ویو میں کھینچ کر موجودہ وقت پر حرکت دیں۔ درآمد شدہ .glb ماڈل بنیادی جسم کی جگہ لے لیتا ہے۔',
+    castHint: 'ٹپ: کردار کو 3D ویو میں کھینچ کر موجودہ وقت پر حرکت دیں۔ اپلوڈ شدہ تصویر یا .glb ماڈل بنیادی جسم کی جگہ لے لیتا ہے۔',
+    quickTitle: 'ویڈیو بنانے کا آسان طریقہ — 3 قدم',
+    quick1: 'نیچے کردار شامل کریں: خود بنائیں، تصویر اپلوڈ کریں، یا .glb 3D ماڈل اپلوڈ کریں۔',
+    quick2: 'حرکت اور آواز والے ٹیب کھولیں۔ اینیمیشن چنیں اور آواز یا موسیقی لگائیں۔',
+    quick3: 'ایکسپورٹ ٹیب کھولیں اور “ویڈیو ایکسپورٹ کریں” دبائیں۔ ویڈیو Gallery میں محفوظ ہو جائے گی۔',
+    uploadCharTitle: '🖼 اپنا کردار اپلوڈ کریں',
+    uploadCharHint: 'کردار کی تصویر اپلوڈ کریں (سادہ یا شفاف پس منظر والی PNG بہترین ہے، JPG بھی چلے گی)۔ تصویر ایک کردار بن جائے گی جسے آپ حرکت دے سکتے ہیں اور بلا سکتے ہیں۔',
+    uploadCharImg: '🖼 کردار کی تصویر / PNG اپلوڈ کریں',
+    uploadChar3d: '📦 3D کردار اپلوڈ کریں (.glb)',
+    imageScale: 'تصویر کا سائز', modelScale: '3D ماڈل کا سائز', removeImage: 'تصویر ہٹائیں', removeModel: '3D ماڈل ہٹائیں',
     animTitle: 'موجودہ وقت پر اینیمیشن لگانے کے لیے کلک کریں', rotation: 'گھماؤ °', keyHere: '＋ موجودہ وقت پر کی لگائیں', applyKey: 'ویلیو لگائیں', deleteKey: 'کی حذف کریں', suggest: '✨ حرکت تجویز کریں', clearKeys: 'کیز صاف کریں',
     motionHint: 'کی فریم پوزیشن، گھماؤ اور اینیمیشن رکھتے ہیں۔ چلنا اور دوڑنا خود بخود سمت کا رخ کرتے ہیں۔',
     voiceFor: 'آواز برائے', record: '🎙 آواز ریکارڈ کریں', stopRecord: '⏹ ریکارڈنگ بند کریں', uploadVoice: 'آواز اپلوڈ کریں (MP3 / WAV / M4A)', voiceStart: 'آواز کا آغاز (سیکنڈ)', voiceVol: 'آواز کی آواز', testVoice: '▶ آواز اور لپ سنک ٹیسٹ کریں', removeVoice: 'آواز ہٹائیں',
@@ -107,7 +125,7 @@ const I18N = {
     aiInfoTitle: 'AI ٹولز کیسے کام کرتے ہیں',
     aiInfoText: 'اس ایپ کے تمام AI فیچرز فون پر مفت چلتے ہیں: اسکرپٹ پارسنگ، الفاظ سے کردار اور پس منظر، حرکت کی تجاویز، اور ہر زبان میں آواز کے مطابق لپ سنک۔ کسی ادائیگی والے API کی ضرورت نہیں۔ اختیاری کلاؤڈ AI (فوٹو ریئلسٹک تصویر، قدرتی آواز یا جنریٹو ویڈیو) کے لیے الگ ادائیگی والا API چاہیے ہوگا۔ یہ آف لائن بلڈ میں کلاؤڈ سروسز منسلک نہیں ہیں۔',
     projectName: 'پروجیکٹ کا نام', format: 'ویڈیو فارمیٹ', quality: 'کوالٹی', saveProject: '💾 پروجیکٹ محفوظ کریں', saveAs: 'نئے نام سے محفوظ کریں', newProjectShort: 'نیا پروجیکٹ', exportVideo: '🎬 ویڈیو ایکسپورٹ کریں', share: 'آخری ویڈیو شیئر کریں', home: 'ہوم',
-    exportHint: 'ایکسپورٹ ویڈیو، آواز، موسیقی اور اثرات کو حقیقی وقت میں ریکارڈ کرتا ہے، اس لیے ایپ کھلی رکھیں۔ جب Android WebView MP4 سپورٹ کرے تو MP4 بنتا ہے، ورنہ WebM محفوظ ہوتا ہے۔ Android پر ویڈیو Gallery → Movies / CartoonStudio میں جاتی ہے۔ 4K کے لیے طاقتور ڈیوائس چاہیے۔',
+    exportHint: 'ایکسپورٹ حقیقی روشنی، سائے، آواز، موسیقی اور اثرات کے ساتھ اینیمیشن کو حقیقی وقت میں ریکارڈ کرتا ہے، اس لیے ایپ کھلی رکھیں۔ جب Android WebView MP4 سپورٹ کرے تو MP4 بنتا ہے، ورنہ WebM محفوظ ہوتا ہے۔ Android پر ویڈیو Gallery → Movies / CartoonStudio میں جاتی ہے۔ زیادہ تر فونز کے لیے 1080p بہترین کوالٹی دیتا ہے۔ 4K کے لیے طاقتور ڈیوائس چاہیے۔',
     open: 'کھولیں', use: 'استعمال کریں', useTemplate: 'ٹیمپلیٹ استعمال کریں', saved: 'محفوظ', preset: 'پریسیٹ', emptyProjects: 'ابھی کوئی پروجیکٹ نہیں۔ “نیا پروجیکٹ بنائیں” دبائیں۔',
     type_man: 'مرد', type_woman: 'عورت', type_boy: 'لڑکا', type_girl: 'لڑکی', type_alien: 'فینٹسی / ایلین', scenes: 'منظر', keyCount: 'کیز',
     aiReady: 'AI ٹولز تیار ہیں۔ سب فون پر مفت۔', newProjectCreated: 'نیا پروجیکٹ بن گیا۔', projectSaved: 'پروجیکٹ محفوظ ہو گیا۔', voiceAdded: 'آواز شامل ہو گئی۔ لپ سنک تیار ہے۔'
@@ -140,7 +158,7 @@ function makeChar(spec) {
   const c = {
     id: uid('c'), name: 'Character', type: 'man', skin: '#e8b48c', hair: '#2b1a10', shirt: '#e5484d',
     pants: '#2d3250', shoes: '#222222', eye: '#222222', hs: 0, acc: 'none', outfit: 'shirt',
-    headSize: 1, eyeSize: 1, noseSize: 1, mouthSize: 1, modelScale: 1, customModel: null,
+    headSize: 1, eyeSize: 1, noseSize: 1, mouthSize: 1, modelScale: 1, imageScale: 1, customModel: null, customImage: null, imageName: '',
     voice: null, voiceName: '', voiceStart: 0, voiceVol: 1,
     keys: [{ t: 0, x: 0, z: 0, a: 'idle' }]
   };
@@ -1056,6 +1074,7 @@ function refreshCastUI() {
   $('noseSize').value = c.noseSize != null ? c.noseSize : 1;
   $('mouthSize').value = c.mouthSize != null ? c.mouthSize : 1;
   $('modelScale').value = c.modelScale != null ? c.modelScale : 1;
+  $('imageScale').value = c.imageScale != null ? c.imageScale : 1;
   $('colorSkin').value = c.skin || '#e8b48c';
   $('colorHair').value = c.hair || '#2b1a10';
   $('colorShirt').value = c.shirt || '#e5484d';
@@ -1063,7 +1082,12 @@ function refreshCastUI() {
   $('colorShoes').value = c.shoes || '#222222';
   $('colorEye').value = c.eye || '#222222';
   $('removeModelBtn').disabled = !c.customModel;
-  $('charLibInfo').textContent = c.customModel ? 'Imported 3D model is active for ' + (c.name || 'this character') + '. Built-in face, hair and clothing are hidden.' : '';
+  $('removeImgBtn').disabled = !c.customImage;
+  let upInfo = '';
+  if (c.customModel) upInfo = '📦 3D model is active for ' + (c.name || 'this character') + '.';
+  else if (c.customImage) upInfo = '🖼 Character image is active for ' + (c.name || 'this character') + '. Use Image size to fit it.';
+  $('uploadInfo').textContent = upInfo;
+  $('charLibInfo').textContent = (c.customModel || c.customImage) ? 'Built-in face, hair and clothing are hidden while an upload is active.' : '';
 }
 function bindCastEvents() {
   $('who').addEventListener('change', () => {
@@ -1137,7 +1161,7 @@ function bindCastEvents() {
       else if (field !== 'modelScale') scheduleCastRebuild();
     });
   };
-  bindRange('headSize', 'headSize'); bindRange('eyeSize', 'eyeSize'); bindRange('noseSize', 'noseSize'); bindRange('mouthSize', 'mouthSize'); bindRange('modelScale', 'modelScale');
+  bindRange('headSize', 'headSize'); bindRange('eyeSize', 'eyeSize'); bindRange('noseSize', 'noseSize'); bindRange('mouthSize', 'mouthSize'); bindRange('modelScale', 'modelScale'); bindRange('imageScale', 'imageScale');
   const bindColor = (id, field) => {
     $(id).addEventListener('input', () => {
       const c = currentChar(); if (!c) return;
@@ -1152,13 +1176,29 @@ function bindCastEvents() {
   $('charModelFile').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0];
     const c = currentChar(); if (!c || !f) return;
-    c.customModel = f; c.modelScale = c.modelScale || 1;
+    if (exporting) { toast('Exporting... please wait.'); e.target.value = ''; return; }
+    c.customModel = f; c.modelScale = c.modelScale || 1; c.customImage = null;
     rebuildCast(); refreshCastUI();
-    toast('Imported 3D model. It replaces the built-in body.');
+    toast('3D character added. It replaces the built-in body.');
+    e.target.value = '';
   });
   $('removeModelBtn').addEventListener('click', () => {
     const c = currentChar(); if (!c || !c.customModel) return;
-    c.customModel = null; rebuildCast(); refreshCastUI(); toast('Imported model removed.');
+    c.customModel = null; rebuildCast(); refreshCastUI(); toast('3D model removed.');
+  });
+  $('charImgFile').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    const c = currentChar(); if (!c || !f) return;
+    if (exporting) { toast('Exporting... please wait.'); e.target.value = ''; return; }
+    if (f.type && !/^image\//.test(f.type)) { toast('Please choose an image file (PNG or JPG).'); e.target.value = ''; return; }
+    c.customImage = f; c.imageName = f.name || ''; c.imageScale = c.imageScale || 1; c.customModel = null;
+    rebuildCast(); refreshCastUI();
+    toast('Character image added. It is now on the stage.');
+    e.target.value = '';
+  });
+  $('removeImgBtn').addEventListener('click', () => {
+    const c = currentChar(); if (!c || !c.customImage) return;
+    c.customImage = null; c.imageName = ''; rebuildCast(); refreshCastUI(); toast('Character image removed.');
   });
   $('addLibBtn').addEventListener('click', () => {
     if (exporting) return;
