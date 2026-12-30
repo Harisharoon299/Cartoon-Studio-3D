@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0f0b24">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Cartoon Studio 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+<div id="app">
+
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" title="Home">⌂</button>
+    <div class="brand" id="brandBtn">
+      <span class="brand-mark">3D</span>
+      <span class="brand-text">Cartoon Studio <b>3D</b></span>
+    </div>
+    <div class="top-actions">
+      <button id="projectsBtn" class="chip-btn" data-i18n="myProjects">My Projects</button>
+      <button id="langBtn" class="chip-btn">اردو</button>
+      <button id="themeBtn" class="chip-btn" title="Theme">☀</button>
+    </div>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <main id="homeView" class="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="heroTag">Mobile 3D Animation Studio</span>
+        <h1 data-i18n="heroTitle">Create 3D cartoons directly on your phone.</h1>
+        <p data-i18n="heroDesc">Build characters, add voices, animate movements, sync lips and export complete cartoon videos.</p>
+        <div class="hero-actions">
+          <button id="newProjectBtn" class="btn primary big">＋ <span data-i18n="newProject">Create New Project</span></button>
+          <button id="studioBtn" class="btn ghost big" data-i18n="openStudio">Open Studio</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statProjects">0</b><span data-i18n="statProjects">Projects</span></div>
+          <div class="stat"><b id="statChars">0</b><span data-i18n="statChars">Characters</span></div>
+          <div class="stat"><b id="statBgs">13</b><span data-i18n="statBgs">3D Scenes</span></div>
+          <div class="stat"><b id="statTemplates">6</b><span data-i18n="statTemplates">Templates</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-stage">
+          <div class="stage-glow"></div>
+          <div class="stage-figure f1"><i class="fh"></i><i class="fb"></i></div>
+          <div class="stage-figure f2"><i class="fh"></i><i class="fb"></i></div>
+          <div class="stage-figure f3"><i class="fh"></i><i class="fb"></i></div>
+          <div class="stage-bubble">Action! 🎬</div>
+          <div class="stage-badge">720p • 1080p • 4K</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="section-kicker" data-i18n="recentKicker">Pick up where you left</span><h2 data-i18n="recentProjects">Recent Projects</h2></div>
+        <button id="viewAllProjectsBtn" class="link-btn" data-i18n="viewAll">View all →</button>
+      </div>
+      <div id="projectsGrid" class="grid cards"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="section-kicker" data-i18n="charKicker">Your actors</span><h2 data-i18n="charLib">Character Library</h2></div>
+      </div>
+      <div id="characterGrid" class="grid cards"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="section-kicker" data-i18n="bgKicker">Ready-made 3D worlds</span><h2 data-i18n="bgLib">Background Library</h2></div>
+      </div>
+      <div id="backgroundGrid" class="grid cards"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><span class="section-kicker" data-i18n="tplKicker">Start in one tap</span><h2 data-i18n="templates">Animation Templates</h2></div>
+      </div>
+      <div id="templateGrid" class="grid cards"></div>
+    </section>
+
+    <footer class="home-footer">
+      <span>Cartoon Studio 3D • v1.0</span>
+      <span data-i18n="footerNote">Made for mobile • Free on-device AI tools • No account needed</span>
+    </footer>
+  </main>
+
+  <!-- ================= STUDIO ================= -->
+  <main id="studioView" class="studio" hidden>
+    <div id="viewportWrap" class="viewport-wrap">
+      <div id="view" class="view"></div>
+      <div class="vp-top">
+        <div id="sceneHud" class="pill">Scene 1</div>
+        <div class="cam-tools">
+          <button id="camCloseBtn" class="vp-btn" data-i18n="closeup">Close-up</button>
+          <button id="camWideBtn" class="vp-btn" data-i18n="wide">Wide</button>
+          <button id="camResetBtn" class="vp-btn" title="Reset camera">⟲</button>
+        </div>
+      </div>
+      <div id="recordBadge" class="rec-badge" hidden>● REC</div>
+      <div id="viewportHint" class="vp-hint" data-i18n="vpHint">Drag to rotate • Pinch to zoom • Two fingers to pan • Drag a character to move</div>
+    </div>
+
+    <div class="transport">
+      <button id="playBtn" class="tr-btn play" title="Play">▶</button>
+      <button id="playAllBtn" class="tr-btn" title="Preview all scenes">⏩</button>
+      <button id="stopBtn" class="tr-btn" title="Stop">■</button>
+      <input id="timeSlider" type="range" min="0" max="8" step="0.05" value="0">
+      <span id="timeLabel">0.0 / 8.0s</span>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-head"><span data-i18n="timeline">Timeline</span><span id="tlSceneInfo"></span></div>
+      <div id="sceneStrip" class="scene-strip"></div>
+      <div id="keyTrack" class="key-track"></div>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="cast" class="on">🎭 <span data-i18n="tabCast">Cast</span></button>
+      <button data-tab="motion">🏃 <span data-i18n="tabMotion">Motion</span></button>
+      <button data-tab="voice">🎙 <span data-i18n="tabVoice">Voice</span></button>
+      <button data-tab="scene">🌍 <span data-i18n="tabScene">Scene</span></button>
+      <button data-tab="ai">✨ <span data-i18n="tabAI">AI</span></button>
+      <button data-tab="export">🎬 <span data-i18n="tabExport">Export</span></button>
+    </div>
+
+    <div id="panels" class="panels">
+
+      <!-- CAST -->
+      <section class="panel on" data-panel="cast">
+        <div class="row wrap">
+          <select id="who" class="grow"></select>
+          <button id="addChar" class="btn primary small">＋ <span data-i18n="addChar">Add</span></button>
+          <button id="dupChar" class="btn small" data-i18n="duplicate">Duplicate</button>
+          <button id="delChar" class="btn danger small" data-i18n="delete">Delete</button>
+        </div>
+
+        <div class="field">
+          <label data-i18n="aiCharLabel">Generate a character from text</label>
+          <div class="row">
+            <input id="charPrompt" class="grow" placeholder="e.g. girl with red dress, long hair and glasses">
+            <button id="genCharBtn" class="btn small primary" data-i18n="generate">Generate</button>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <label data-i18n="name">Name<input id="charName" type="text" maxlength="24"></label>
+          <label data-i18n="type">Type
+            <select id="charType">
+              <option value="man">Man</option>
+              <option value="woman">Woman</option>
+              <option value="boy">Boy</option>
+              <option value="girl">Girl</option>
+              <option value="alien">Fantasy / Alien</option>
+            </select>
+          </label>
+          <label data-i18n="outfit">Outfit
+            <select id="outfit">
+              <option value="shirt">T-Shirt</option>
+              <option value="hoodie">Hoodie</option>
+              <option value="dress">Dress</option>
+              <option value="suit">Suit</option>
+            </select>
+          </label>
+          <label data-i18n="hairstyle">Hairstyle
+            <select id="hs">
+              <option value="0">Short hair</option>
+              <option value="1">Long hair</option>
+              <option value="2">Bun</option>
+              <option value="3">Bald</option>
+              <option value="4">Spiky</option>
+              <option value="5">Ponytail</option>
+            </select>
+          </label>
+          <label data-i18n="accessory">Accessory
+            <select id="acc">
+              <option value="none">None</option>
+              <option value="glasses">Glasses</option>
+              <option value="cap">Cap</option>
+              <option value="headphones">Headphones</option>
+              <option value="crown">Crown</option>
+              <option value="beard">Beard</option>
+              <option value="mustache">Mustache</option>
+            </select>
+          </label>
+          <label data-i18n="headSize">Head size <input id="headSize" type="range" min="0.8" max="1.3" step="0.01"></label>
+          <label data-i18n="eyeSize">Eye size <input id="eyeSize" type="range" min="0.7" max="1.5" step="0.01"></label>
+          <label data-i18n="noseSize">Nose size <input id="noseSize" type="range" min="0.6" max="1.6" step="0.01"></label>
+          <label data-i18n="mouthSize">Mouth size <input id="mouthSize" type="range" min="0.7" max="1.5" step="0.01"></label>
+        </div>
+
+        <div class="color-grid">
+          <label><span data-i18n="skin">Skin</span><input id="colorSkin" type="color"></label>
+          <label><span data-i18n="hair">Hair</span><input id="colorHair" type="color"></label>
+          <label><span data-i18n="shirt">Shirt</span><input id="colorShirt" type="color"></label>
+          <label><span data-i18n="pants">Pants</span><input id="colorPants" type="color"></label>
+          <label><span data-i18n="shoes">Shoes</span><input id="colorShoes" type="color"></label>
+          <label><span data-i18n="eyes">Eyes</span><input id="colorEye" type="color"></label>
+        </div>
+
+        <div class="row wrap">
+          <label class="file-btn" data-i18n="importChar">Import 3D character (.glb)
+            <input id="charModelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+          </label>
+          <button id="removeModelBtn" class="btn small" data-i18n="removeModel">Remove imported model</button>
+          <label class="inline-range" data-i18n="modelScale">Model scale <input id="modelScale" type="range" min="0.4" max="2.2" step="0.05"></label>
+        </div>
+
+        <div class="divider"></div>
+        <div class="row wrap">
+          <select id="libSelect" class="grow"></select>
+          <button id="addLibBtn" class="btn small" data-i18n="addFromLib">Add from library</button>
+          <button id="saveLibBtn" class="btn small primary" data-i18n="saveToLib">Save to library</button>
+        </div>
+        <p class="hint" data-i18n="castHint">Tip: drag your character in the 3D view to move it at the current time. Imported .glb models replace the built-in body; single-file .glb works best.</p>
+        <p id="charLibInfo" class="hint"></p>
+      </section>
+
+      <!-- MOTION -->
+      <section class="panel" data-panel="motion">
+        <h3 data-i18n="animTitle">Click an animation to key it at the current time</h3>
+        <div id="animButtons" class="anim-grid"></div>
+        <div class="grid2">
+          <label>X <input id="keyX" type="number" step="0.1" value="0"></label>
+          <label>Z <input id="keyZ" type="number" step="0.1" value="0"></label>
+          <label data-i18n="rotation">Rotation ° <input id="keyRot" type="number" step="5" value="0"></label>
+        </div>
+        <div class="row wrap">
+          <button id="addKeyBtn" class="btn primary small" data-i18n="keyHere">＋ Key at current time</button>
+          <button id="updateKeyBtn" class="btn small" data-i18n="applyKey">Apply values</button>
+          <button id="delKeyBtn" class="btn danger small" data-i18n="deleteKey">Delete key</button>
+          <button id="suggestMotionBtnA" class="btn small" data-i18n="suggest">✨ Suggest movement</button>
+          <button id="clearKeysBtn" class="btn small" data-i18n="clearKeys">Clear keys</button>
+        </div>
+        <div id="keysList" class="list"></div>
+        <p class="hint" data-i18n="motionHint">Keyframes store position, rotation and animation. Walk and Run automatically face the movement direction. Use the timeline to scrub and edit.</p>
+      </section>
+
+      <!-- VOICE -->
+      <section class="panel" data-panel="voice">
+        <p class="selected-line">🎙 <span data-i18n="voiceFor">Voice for</span>: <b id="voiceWho">—</b></p>
+        <div class="row wrap">
+          <button id="recBtn" class="btn primary" data-i18n="record">🎙 Record voice</button>
+          <label class="file-btn" data-i18n="uploadVoice">Upload voice (MP3 / WAV / M4A)
+            <input id="voiceFile" type="file" accept="audio/*" hidden>
+          </label>
+        </div>
+        <div class="grid2">
+          <label data-i18n="voiceStart">Voice start (s) <input id="voiceStart" type="number" min="0" step="0.1" value="0"></label>
+          <label data-i18n="voiceVol">Voice volume <input id="voiceVol" type="range" min="0" max="1.5" step="0.05" value="1"></label>
+        </div>
+        <div class="row wrap">
+          <button id="testVoiceBtn" class="btn small" data-i18n="testVoice">▶ Test voice + lip sync</button>
+          <button id="clearVoiceBtn" class="btn small danger" data-i18n="removeVoice">Remove voice</button>
+        </div>
+        <p id="voiceInfo" class="hint"></p>
+        <div class="divider"></div>
+
+        <h3 data-i18n="musicTitle">Background music</h3>
+        <div class="row wrap">
+          <label class="file-btn" data-i18n="uploadMusic">Upload music
+            <input id="musicFile" type="file" accept="audio/*" hidden>
+          </label>
+          <span id="musicName" class="file-name">—</span>
+          <button id="clearMusicBtn" class="btn small danger" data-i18n="remove">Remove</button>
+        </div>
+        <label data-i18n="musicVol">Music volume <input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+
+        <div class="divider"></div>
+        <h3 data-i18n="sfxTitle">Sound effects</h3>
+        <div class="row wrap">
+          <select id="sfxType">
+            <option value="pop">Pop</option>
+            <option value="ding">Ding</option>
+            <option value="whoosh">Whoosh</option>
+            <option value="boom">Boom</option>
+            <option value="boing">Boing</option>
+            <option value="clap">Clap</option>
+            <option value="sparkle">Sparkle</option>
+            <option value="drum">Drum</option>
+          </select>
+          <label data-i18n="atTime">At (s) <input id="sfxTime" type="number" min="0" step="0.1" value="0"></label>
+          <button id="addSfxBtn" class="btn small primary" data-i18n="addSfx">Add SFX</button>
+          <label class="file-btn" data-i18n="uploadSfx">Upload SFX
+            <input id="sfxFile" type="file" accept="audio/*" hidden>
+          </label>
+        </div>
+        <div id="sfxList" class="list"></div>
+        <p class="hint" data-i18n="voiceHint">Automatic lip sync works with Urdu, English, Hindi and any other language. Mouth movement follows the voice volume. Each character can have a different voice and start time.</p>
+      </section>
+
+      <!-- SCENE -->
+      <section class="panel" data-panel="scene">
+        <div class="row wrap">
+          <select id="sceneSel" class="grow"></select>
+          <button id="addSceneBtn" class="btn small primary">＋ <span data-i18n="scene">Scene</span></button>
+          <button id="copySceneBtn" class="btn small" data-i18n="copy">Copy</button>
+          <button id="pasteSceneBtn" class="btn small" data-i18n="paste">Paste</button>
+          <button id="delSceneBtn" class="btn small danger" data-i18n="delete">Delete</button>
+        </div>
+
+        <div class="grid2">
+          <label data-i18n="sceneName">Scene name <input id="sceneName" type="text" maxlength="30"></label>
+          <label data-i18n="background">Background <select id="bgSel"></select></label>
+          <label data-i18n="duration">Duration (s) <input id="durInput" type="number" min="1" max="180" step="0.5" value="8"></label>
+          <label data-i18n="lighting">Lighting
+            <select id="lightSel">
+              <option value="day">Day</option>
+              <option value="sunset">Sunset</option>
+              <option value="night">Night</option>
+              <option value="studio">Studio</option>
+            </select>
+          </label>
+          <label data-i18n="weather">Weather
+            <select id="weatherSel">
+              <option value="none">Clear</option>
+              <option value="rain">Rain</option>
+              <option value="snow">Snow</option>
+            </select>
+          </label>
+          <label data-i18n="transition">Transition to next scene
+            <select id="transSel">
+              <option value="cut">Cut</option>
+              <option value="fade">Fade</option>
+              <option value="flash">White flash</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row wrap">
+          <label class="file-btn" data-i18n="bgImage">Import background image
+            <input id="bgImgFile" type="file" accept="image/*" hidden>
+          </label>
+          <button id="clearBgImgBtn" class="btn small danger" data-i18n="removeImage">Remove image</button>
+          <label class="file-btn" data-i18n="bgModel">Import 3D background (.glb)
+            <input id="bgModelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json" hidden>
+          </label>
+          <button id="clearBgModelBtn" class="btn small danger" data-i18n="remove3D">Remove 3D</button>
+        </div>
+
+        <div class="divider"></div>
+        <h3 data-i18n="cameraTitle">📷 Camera (360°)</h3>
+        <div class="grid2">
+          <label data-i18n="yaw">Yaw <input id="camYaw" type="range" min="-3.14" max="3.14" step="0.01"></label>
+          <label data-i18n="pitch">Pitch <input id="camPitch" type="range" min="0" max="1.2" step="0.01"></label>
+          <label data-i18n="zoom">Zoom <input id="camZoom" type="range" min="3" max="25" step="0.1"></label>
+          <label data-i18n="camHeight">Camera target height <input id="camTY" type="range" min="0.5" max="2.6" step="0.05"></label>
+        </div>
+        <div class="row wrap">
+          <button id="camKeyAddBtn" class="btn small primary" data-i18n="keyCam">🎥 Key camera at current time</button>
+          <button id="camKeysClearBtn" class="btn small danger" data-i18n="clearCam">Clear camera keys</button>
+        </div>
+        <p id="camKeyInfo" class="hint"></p>
+        <p class="hint" data-i18n="sceneHint">Drag in the 3D view to orbit the camera. Pinch to zoom. Two fingers to pan. Camera keys override the manual camera while playing.</p>
+      </section>
+
+      <!-- AI -->
+      <section class="panel" data-panel="ai">
+        <h3 data-i18n="aiTitle">✨ Text to cartoon scenes</h3>
+        <p class="hint" data-i18n="aiScriptHint">Write a script with <b>Name: dialogue</b> lines. Start a new scene with <b>Scene: title</b> or <b>---</b>. Background words like park, school, city, beach, night, village, office, restaurant are detected automatically.</p>
+        <textarea id="scriptInput" rows="7" placeholder="Scene: Market Morning&#10;Ali: Salam! Look at this colorful market.&#10;Sara: Wow! I love the fresh mangoes.&#10;---&#10;Scene: Park Evening&#10;Ali: Let's sit in the park and talk.&#10;Sara: What a beautiful evening!"></textarea>
+        <div class="row wrap">
+          <button id="scriptToScenesBtn" class="btn primary" data-i18n="createScenes">🎬 Create scenes from script</button>
+          <button id="scriptToCharsBtn" class="btn small" data-i18n="createChars">Generate characters</button>
+          <button id="scriptToBgBtn" class="btn small" data-i18n="pickBg">Pick background</button>
+        </div>
+
+        <div class="divider"></div>
+        <h3 data-i18n="aiBgTitle">🌍 Background from text</h3>
+        <div class="row">
+          <input id="bgPrompt" class="grow" placeholder="e.g. rainy city street at night">
+          <button id="genBgBtn" class="btn small primary" data-i18n="generate">Generate</button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="row wrap">
+          <button id="suggestMotionBtnB" class="btn small" data-i18n="suggest">✨ Suggest movement</button>
+          <button id="autoLipBtn" class="btn small" data-i18n="autoLip">🎙 Auto lip sync + fit voice timing</button>
+        </div>
+
+        <div class="ai-info">
+          <b data-i18n="aiInfoTitle">How the AI tools work</b>
+          <p data-i18n="aiInfoText">All AI features in this app run on your phone for free: script parsing, character and background generation from keywords, movement suggestions, and audio-driven lip sync in any language. No paid API is required. Optional cloud AI (for example photoreal image generation, realistic text-to-speech voices or generative text-to-video) would need a paid third-party API. Those cloud services are not connected in this offline build.</p>
+        </div>
+        <p id="aiInfo" class="hint"></p>
+      </section>
+
+      <!-- EXPORT -->
+      <section class="panel" data-panel="export">
+        <div class="field">
+          <label data-i18n="projectName">Project name</label>
+          <input id="projNameInput" type="text" maxlength="40">
+        </div>
+        <div class="grid2">
+          <label data-i18n="format">Video format
+            <select id="ratioSel">
+              <option value="16/9">16:9 YouTube</option>
+              <option value="9/16">9:16 Shorts / TikTok / Reels</option>
+              <option value="1/1">1:1 Square</option>
+            </select>
+          </label>
+          <label data-i18n="quality">Quality
+            <select id="qualitySel">
+              <option value="720">720p HD</option>
+              <option value="1080">1080p Full HD</option>
+              <option value="2160">4K (on supported devices)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row wrap">
+          <button id="saveProjBtn" class="btn primary" data-i18n="saveProject">💾 Save project</button>
+          <button id="saveAsBtn" class="btn small" data-i18n="saveAs">Save as new</button>
+          <button id="newProjBtn" class="btn small" data-i18n="newProjectShort">New project</button>
+        </div>
+        <div class="row wrap">
+          <button id="exportBtn" class="btn primary big" data-i18n="exportVideo">🎬 Export video</button>
+          <button id="shareBtn" class="btn ghost" data-i18n="share">Share last video</button>
+        </div>
+        <div id="exportProgress" class="progress"><div id="exportBar"></div></div>
+        <p id="exportMsg" class="hint"></p>
+        <p class="hint" data-i18n="exportHint">Export records the animation with voices, music and sound effects in real time, so keep the app open. MP4 is used when your Android WebView supports it; otherwise WebM is saved. On Android the video goes to Gallery → Movies / CartoonStudio. 4K needs a capable device.</p>
+        <div class="row wrap">
+          <button id="myProjectsBtn2" class="btn small" data-i18n="myProjects">My Projects</button>
+          <button id="homeBtn2" class="btn small" data-i18n="home">Home</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</div>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="modalTitle">My Projects</h2><button id="modalClose" class="icon-btn">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="three.min.js"></script>
+<script src="GLTFLoader.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.gradle/
+build/apk/
+build/*.png
+build/test_*
+build/test_voice.wav
+build/test_model.gltf
+build/shot_*.png
+android/debug.keystore
+node_modules/
+.DS_Store
