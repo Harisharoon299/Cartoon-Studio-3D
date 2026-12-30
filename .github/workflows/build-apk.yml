@@ -51,11 +51,13 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'v1.0.0' }}
           name: Cartoon Studio 3D v1.0.0
-          make_latest: true
+          make_latest: 'true'
           body: |
             ## Cartoon Studio 3D - Android APK
 
-            **Direct download:** [CartoonStudio3D.apk](https://github.com/Harisharoon299/Cartoon-Studio-3D/releases/latest/download/CartoonStudio3D.apk)
+            **Direct download:** [CartoonStudio3D.apk](https://github.com/Harisharoon299/Cartoon-Studio-3D/raw/main/dist/CartoonStudio3D.apk)
+
+            The APK is also attached below as a release asset when the build completes.
 
             ### Install on Android
             1. Download `CartoonStudio3D.apk` on your phone.

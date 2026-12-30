@@ -8,8 +8,9 @@ The app uses a local **Three.js (r128)** 3D engine inside an Android **WebView**
 
 ## Download and install
 
-- **Direct APK download:** [CartoonStudio3D.apk](https://github.com/Harisharoon299/Cartoon-Studio-3D/releases/latest/download/CartoonStudio3D.apk)
-- Release page: [github.com/Harisharoon299/Cartoon-Studio-3D/releases](https://github.com/Harisharoon299/Cartoon-Studio-3D/releases)
+- **Direct APK download:** [CartoonStudio3D.apk](https://github.com/Harisharoon299/Cartoon-Studio-3D/raw/main/dist/CartoonStudio3D.apk)
+- Release page: [github.com/Harisharoon299/Cartoon-Studio-3D/releases/tag/v1.0.0](https://github.com/Harisharoon299/Cartoon-Studio-3D/releases/tag/v1.0.0)
+- All releases: [github.com/Harisharoon299/Cartoon-Studio-3D/releases](https://github.com/Harisharoon299/Cartoon-Studio-3D/releases)
 - Repository: [github.com/Harisharoon299/Cartoon-Studio-3D](https://github.com/Harisharoon299/Cartoon-Studio-3D)
 - APK also in this repo: `dist/CartoonStudio3D.apk` (build output: `build/CartoonStudio3D.apk`)
 - Source archive: `dist/CartoonStudio3D-source.zip`
